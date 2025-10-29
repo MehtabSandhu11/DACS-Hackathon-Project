@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Disaster Alert and Communication System (DACS)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ---------- NAVIGATION ---------- -->
+  <nav>
+    <ul>
+      <li><a href="#problem">Problem</a></li>
+      <li><a href="#solution">Solution</a></li>
+      <li><a href="#techstack">Tech Stack</a></li>
+      <li><a href="#map">Map</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#sos">SOS</a></li>
+      <li><a href="#team">Team</a></li>
+      <li><a href="#impact">Impact</a></li>
+      <li><a href="#awareness">Awareness</a></li>
+      <li><a href="#donation">Donate</a></li>
+    </ul>
+  </nav>
+
+  <!-- ---------- HEADER ---------- -->
+  <header>
+    <h1>Disaster Alert and Communication System (DACS)</h1>
+    <p>By Team Helios Protocol</p>
+  </header>
+
+  <!-- ---------- PROBLEM SECTION ---------- -->
+  <section id="problem">
+    <h2>Problem Statement</h2>
+    <p>
+      During disasters like floods, earthquakes, or even war-like situations, communication often breaks down,
+      leaving people without timely help. Victims struggle to send SOS messages, while rescue teams lack accurate
+      data on affected locations. This delay in communication increases casualties and hampers coordinated rescue operations.
+    </p>
+  </section>
+
+  <!-- ---------- SOLUTION SECTION ---------- -->
+  <section id="solution">
+    <h2>Our Solution</h2>
+    <p>
+      To overcome these challenges, our team developed <b>DACS</b> — a real-time web platform that ensures
+      seamless communication during disasters. It provides verified alerts using live data sources, allows users to
+      send SOS messages with live GPS, and uses SMS fallback during low network conditions. Rescue teams can view all
+      SOS locations on a live dashboard for efficient coordination.
+    </p>
+  </section>
+
+  <!-- ---------- TECH STACK ---------- -->
+  <section id="techstack">
+    <h2>Tech Stack Used</h2>
+    <ul>
+      <li><b>HTML</b> – Structure of the website</li>
+      <li><b>CSS</b> – Styling and layout</li>
+      <li><b>JavaScript</b> – Interactivity and alert simulation</li>
+    </ul>
+  </section>
+
+  <!-- ---------- MAP SECTION ---------- -->
+  <section id="map">
+    <h2>Flood-Prone Regions of India</h2>
+    <p>
+      Understanding flood-prone areas is crucial for preparedness and response. Below is a map showing 
+      the regions in India most affected by seasonal flooding. These areas often require quick communication 
+      and rescue coordination — something DACS aims to strengthen.
+    </p>
+    <div class="map-container">
+      <img src="imap.jpg" alt="Flood-prone areas in India" />
+    </div>
+  </section>
+
+  <!-- ---------- GALLERY SECTION ---------- -->
+  <section id="gallery" class="gallery">
+    <h2>Disaster Scenarios & System Features</h2>
+    <div class="image-grid">
+      <div class="image-card">
+        <img src="flood.jpg" alt="Flood Alert" />
+        <p>Flood Alert and Rescue</p>
+      </div>
+      <div class="image-card">
+        <img src="earthquake.jpg" alt="Earthquake Safety" />
+        <p>Earthquake Safety and Response</p>
+      </div>
+      <div class="image-card">
+        <img src="comms.jpg" alt="War Communication" />
+        <p>Communication During War</p>
+      </div>
+      <div class="image-card">
+        <img src="rescue.jpg" alt="Rescue Dashboard" />
+        <p>Rescue Team Coordination</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------- DEMO SECTION ---------- -->
+ <section id="sos" class="sos-section">
+  <h2>Emergency SOS</h2>
+  <p>If you or someone near you needs urgent help, please fill out the form below and press the SOS button to send an alert via WhatsApp.</p>
+
+  <form id="sosForm" class="sos-form">
+    <input type="text" id="name" placeholder="Your Name" required>
+    <input type="number" id="age" placeholder="Age" required>
+    <input type="text" id="location" placeholder="Your Location" required>
+    <textarea id="message" placeholder="Describe the emergency" required></textarea>
+    <button type="button" id="sosButton">🚨 Send SOS</button>
+  </form>
+</section>
+
+<script>
+  document.getElementById("sosButton").addEventListener("click", function () {
+    const name = document.getElementById("name").value;
+    const age = document.getElementById("age").value;
+    const location = document.getElementById("location").value;
+    const message = document.getElementById("message").value;
+
+    if (!name || !age || !location || !message) {
+      alert("Please fill in all fields before sending SOS!");
+      return;
+    }
+
+    const phoneNumber = "917347499396"; // your WhatsApp number (no spaces or dashes)
+    const text = `🚨 SOS ALERT 🚨%0A%0A👤 Name: ${name}%0A🎂 Age: ${age}%0A📍 Location: ${location}%0A🆘 Message: ${message}`;
+    const whatsappUrl = `https://wa.me/${phoneNumber}?text=${text}`;
+
+    window.open(whatsappUrl, "_blank");
+  });
+</script>
+
+<style>
+  .sos-section {
+    text-align: center;
+    margin: 50px auto;
+    padding: 40px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    max-width: 600px;
+  }
+
+  .sos-form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+  }
+
+  .sos-form input,
+  .sos-form textarea {
+    width: 100%;
+    max-width: 400px;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    outline: none;
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+  }
+
+  .sos-form textarea {
+    resize: none;
+    height: 100px;
+  }
+
+  #sosButton {
+    margin-top: 10px;
+    padding: 12px 30px;
+    font-size: 18px;
+    background-color: #e74c3c;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  #sosButton:hover {
+    background-color: #c0392b;
+    transform: scale(1.05);
+    box-shadow: 0 0 10px rgba(231, 76, 60, 0.8);
+  }
+</style>
+
+
+
+  <!-- ---------- TEAM SECTION ---------- -->
+  <section id="team">
+    <h2>Team and Collaboration</h2>
+    <p><b>Team Name:</b> Helios Protocol</p>
+    <ul>
+      <li><b>Rohit</b> – Presentation and coding</li>
+      <li><b>Mehtab Singh</b> – Prototype development</li>
+      <li><b>Saksham Wahi</b> – Presentation and UI support</li>
+    </ul>
+  </section>
+
+  <!-- ---------- IMPACT SECTION ---------- -->
+  <section id="impact">
+    <h2>Impact & Future Scope</h2>
+    <p>
+      DACS aims to minimize loss of life by ensuring communication never breaks during crises.
+      In the future, it can integrate AI for disaster prediction, IoT sensors for live field data,
+      and multilingual support for wider reach.
+    </p>
+  </section>
+
+  <!-- ---------- AWARENESS SECTION ---------- -->
+  <section id="awareness" class="awareness-section">
+    <h2>Flood Safety Awareness</h2>
+    <p class="awareness-description">
+      Awareness and education are key to survival during floods. Below are two highly informative 
+      videos that explain how to act, react, and survive during flood situations. Watch, learn, and share 
+      this knowledge — it can save lives.
+    </p>
+
+    <div class="video-container">
+      <div class="video-card">
+        <a href="https://www.youtube.com/embed/b5PbHvtWUb8" target="_blank">
+          <div class="video-thumbnail-wrapper">
+            <img src="https://img.youtube.com/vi/b5PbHvtWUb8/0.jpg" alt="Flood Safety Video 1" class="video-thumbnail" />
+            <span class="play-button">▶</span>
+          </div>
+        </a>
+        <h3>How to Stay Safe During Floods</h3>
+        <p>Learn essential safety measures and evacuation planning tips for flood-prone regions.</p>
+      </div>
+
+      <div class="video-card">
+        <a href="https://youtube.com/embed/pi_nUPcQz_A&feature=shared" target="_blank">
+          <div class="video-thumbnail-wrapper">
+            <img src="https://img.youtube.com/vi/2pwMBOQK0B4/0.jpg" alt="Flood Safety Video 2" class="video-thumbnail" />
+            <span class="play-button">▶</span>
+          </div>
+        </a>
+        <h3>Flood Survival Tips</h3>
+        <p>Practical do's and don’ts to help you make the right moves during flood emergencies.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------- DONATION SECTION ---------- -->
+  <section id="donation">
+    <h2>Support & Donations</h2>
+    <p>
+      Your contribution can help save lives during disasters. You can donate money for relief funds 
+      or pledge essential supplies such as food, clothes, and medicines.
+    </p>
+
+    <div class="donation-container">
+      <div class="donate-money">
+        <h3>💵 Monetary Donation</h3>
+        <p>Scan the QR code below or click the button to donate securely.</p>
+        <img src="donate_qr.jpg" alt="Donation QR Code" class="qr" />
+        <br />
+        <a href="#" class="donate-btn">Donate Now</a>
+      </div>
+
+      <div class="donate-items">
+        <h3> Donate Essentials</h3>
+        <p>Fill out this quick form to donate items to affected areas.</p>
+        <form id="donationForm">
+          <input type="text" placeholder="Your Name" required />
+          <input type="email" placeholder="Email Address" required />
+          <input type="text" placeholder="Items to Donate" required />
+          <textarea placeholder="Your Message (optional)"></textarea>
+          <button type="submit">Submit</button>
+          <script>
+  document.getElementById("sosButton").addEventListener("click", function () {
+    const name = document.getElementById("name").value;
+    const age = document.getElementById("age").value;
+    const location = document.getElementById("location").value;
+    const message = document.getElementById("message").value;
+
+   
+    const phoneNumber = "917347499396"; // your WhatsApp number (no spaces or dashes)
+    const text = `🚨 SOS ALERT 🚨%0A%0A👤 Name: ${name}%0A🎂 Age: ${age}%0A📍 Location: ${location}%0A🆘 Message: ${message}`;
+    const whatsappUrl = `https://wa.me/917347499396?text=${text}`;
+
+    window.open(whatsappUrl, "_blank");
+  });
+</script>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------- FOOTER ---------- -->
+  <footer>
+    <p>© 2025 Team Helios Protocol | DACS Project</p>
+  </footer>
+
+  <!-- ---------- SCRIPT ---------- -->
+  <script>
+    // Reveal on scroll
+    const sections = document.querySelectorAll("section");
+    const revealSection = () => {
+      const triggerBottom = window.innerHeight * 0.8;
+      sections.forEach((section) => {
+        const sectionTop = section.getBoundingClientRect().top;
+        if (sectionTop < triggerBottom) section.classList.add("visible");
+      });
+    };
+    window.addEventListener("scroll", revealSection);
+    revealSection();
+
+    // Donation form
+    document.getElementById("donationForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      alert("Thank you for your kind donation! Our team will reach out soon.");
+      this.reset();
+    });
+  </script>
+
+</body>
+</html>

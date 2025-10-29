@@ -1,0 +1,337 @@
+/* ---------------- GLOBAL STYLES ---------------- */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #f5f7fa;
+  color: #2c3e50;
+  line-height: 1.6;
+}
+
+/* ---------------- NAVIGATION ---------------- */
+nav {
+  background: #243b55;
+  padding: 12px 0;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  text-align: center;
+}
+
+nav ul {
+  list-style: none;
+  display: inline-flex;
+  gap: 25px;
+}
+
+nav ul li a {
+  color: #ecf0f1;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+nav ul li a:hover {
+  color: #00a8cc;
+}
+
+/* ---------------- HEADER ---------------- */
+header {
+  text-align: center;
+  padding: 80px 20px 50px;
+  background: linear-gradient(135deg, #2c3e50, #4b6584);
+  color: #ecf0f1;
+}
+
+header h1 {
+  font-size: 2.5em;
+  margin-bottom: 10px;
+}
+
+header p {
+  font-size: 1.1em;
+  opacity: 0.9;
+}
+
+/* ---------------- SECTION GENERAL ---------------- */
+section {
+  padding: 60px 20px;
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.8s ease-out;
+}
+
+section.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+section h2 {
+  text-align: center;
+  font-size: 2em;
+  margin-bottom: 20px;
+  color: #2c3e50;
+}
+
+section p, section ul {
+  max-width: 900px;
+  margin: 0 auto;
+  font-size: 1.05em;
+  color: #555;
+}
+
+/* ---------------- TECH STACK ---------------- */
+#techstack ul {
+  list-style: none;
+  text-align: center;
+}
+
+#techstack li {
+  margin: 10px 0;
+}
+
+/* ---------------- MAP SECTION ---------------- */
+#map {
+  background: #eaf2f8;
+  text-align: center;
+}
+
+.map-container {
+  margin-top: 25px;
+}
+
+.map-container img {
+  width: 85%;
+  max-width: 800px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+/* ---------------- GALLERY ---------------- */
+.gallery {
+  background: #f8f9fa;
+  text-align: center;
+}
+
+.image-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  max-width: 1000px;
+  margin: 30px auto 0;
+}
+
+.image-card {
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  padding: 10px;
+  transition: transform 0.3s ease;
+}
+
+.image-card:hover {
+  transform: scale(1.03);
+}
+
+.image-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.image-card p {
+  margin-top: 8px;
+  font-weight: 500;
+  color: #333;
+}
+
+/* ---------------- DEMO SECTION ---------------- */
+#demo {
+  text-align: center;
+  background: #f4f6f7;
+}
+
+#sosButton {
+  background: #c0392b;
+  color: white;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1em;
+  transition: background 0.3s ease;
+}
+
+#sosButton:hover {
+  background: #e74c3c;
+}
+
+/* ---------------- DONATION SECTION ---------------- */
+#donation {
+  background: #edf3f6;
+}
+
+.donation-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 40px;
+  margin-top: 30px;
+}
+
+.donate-money, .donate-items {
+  background: white;
+  border-radius: 10px;
+  padding: 25px;
+  width: 320px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  text-align: center;
+}
+
+.donate-money h3, .donate-items h3 {
+  margin-bottom: 10px;
+  color: #2c3e50;
+}
+
+.qr {
+  width: 180px;
+  height: 180px;
+  margin: 15px 0;
+  border-radius: 10px;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+}
+
+.donate-btn {
+  background: #00a8cc;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: background 0.3s ease;
+}
+
+.donate-btn:hover {
+  background: #0088aa;
+}
+
+#donationForm input, 
+#donationForm textarea {
+  width: 100%;
+  padding: 10px;
+  margin: 8px 0;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 0.95em;
+}
+
+#donationForm button {
+  background: #2c3e50;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+#donationForm button:hover {
+  background: #34495e;
+}
+
+/* ---------------- AWARENESS SECTION ---------------- */
+.awareness-section {
+  background: #f8fbfd;
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.awareness-section h2 {
+  font-size: 2em;
+  color: #2c3e50;
+}
+
+.awareness-description {
+  max-width: 800px;
+  margin: 15px auto 40px;
+  font-size: 1.05em;
+  color: #555;
+}
+
+.video-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+}
+
+.video-card {
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  padding: 15px;
+  width: 320px;
+  transition: transform 0.3s ease;
+}
+
+.video-card:hover {
+  transform: translateY(-5px);
+}
+
+.video-thumbnail-wrapper {
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.video-thumbnail {
+  width: 100%;
+  border-radius: 8px;
+  transition: transform 0.3s ease;
+}
+
+.video-thumbnail-wrapper:hover .video-thumbnail {
+  transform: scale(1.05);
+}
+
+.play-button {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 48px;
+  color: white;
+  opacity: 0.85;
+  text-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
+  pointer-events: none;
+}
+
+.video-card h3 {
+  margin-top: 15px;
+  font-size: 1.2em;
+  color: #2c3e50;
+}
+
+.video-card p {
+  color: #666;
+  font-size: 0.95em;
+  margin-top: 10px;
+}
+
+/* ---------------- FOOTER ---------------- */
+footer {
+  text-align: center;
+  padding: 25px;
+  background: #243b55;
+  color: #ecf0f1;
+  font-size: 0.9em;
+}
+
+
